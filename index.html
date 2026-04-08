@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Capture System | AI Voice Agents for Home Service Businesses</title>
+  <meta name="description" content="Stop losing leads when you're busy, closed, or off the clock. AI voice agents, chat, booking, follow-up, and receptionist support for home service businesses." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111831;
+      --panel-2: #16213f;
+      --text: #eef2ff;
+      --muted: #b9c3e2;
+      --accent: #5eead4;
+      --accent-2: #60a5fa;
+      --danger: #f97316;
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(96,165,250,.16), transparent 28%),
+        radial-gradient(circle at top left, rgba(94,234,212,.12), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .section { padding: 88px 0; }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(94,234,212,.25);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(94,234,212,.08);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { line-height: 1.05; margin: 0 0 16px; }
+    h1 { font-size: clamp(40px, 7vw, 78px); max-width: 980px; }
+    h2 { font-size: clamp(32px, 5vw, 54px); }
+    h3 { font-size: 24px; }
+    p { margin: 0 0 18px; color: var(--muted); font-size: 18px; }
+    .lead { font-size: 22px; max-width: 850px; color: #e6ebff; }
+    .hero { padding: 32px 0 78px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0 28px;
+    }
+    .brand { font-weight: 800; letter-spacing: .01em; }
+    .brand span { color: var(--accent); }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 0 22px; border-radius: 14px;
+      font-weight: 700; border: 1px solid var(--line);
+      transition: .2s ease; box-shadow: var(--shadow);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f; border: none;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr .9fr; gap: 28px; align-items: stretch;
+      margin-top: 24px;
+    }
+    .card, .tier, .stat, .quote {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card { padding: 28px; }
+    .hero-card {
+      padding: 30px;
+      display: grid; gap: 18px;
+      background: linear-gradient(180deg, rgba(22,33,63,.95), rgba(10,16,32,.95));
+    }
+    .hero-list, .checklist, .objections, .steps, .deliverables { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .hero-list li, .checklist li, .objections li, .steps li, .deliverables li {
+      display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+      color: #e7ecff;
+    }
+    .icon {
+      width: 28px; height: 28px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(94,234,212,.12); color: var(--accent); font-weight: 900;
+      border: 1px solid rgba(94,234,212,.2);
+    }
+    .mini {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px;
+    }
+    .stat { padding: 18px; }
+    .stat strong { display:block; font-size: 28px; margin-bottom: 8px; color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .pain-solution { display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .pain { border-color: rgba(249,115,22,.25); }
+    .pain .icon { background: rgba(249,115,22,.12); color: #fdba74; border-color: rgba(249,115,22,.2); }
+    .solution .icon { background: rgba(94,234,212,.12); }
+    .tiers { display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .tier { padding: 26px; position: relative; overflow: hidden; }
+    .tier.popular { border-color: rgba(94,234,212,.45); transform: translateY(-8px); }
+    .badge {
+      position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 800;
+      color: #07111f; background: var(--accent); border-radius: 999px; padding: 8px 12px;
+    }
+    .price { font-size: 52px; font-weight: 900; margin: 8px 0 6px; }
+    .price small { font-size: 18px; color: var(--muted); font-weight: 600; }
+    .tier p { min-height: 74px; }
+    .cta-panel {
+      padding: 34px; text-align: center;
+      background: linear-gradient(135deg, rgba(96,165,250,.16), rgba(94,234,212,.14));
+    }
+    .quote { padding: 26px; }
+    .quote p { color: #ecf1ff; }
+    footer { padding: 34px 0 60px; color: #94a3c7; font-size: 14px; }
+    @media (max-width: 980px) {
+      .hero-grid, .pain-solution, .tiers, .grid-2 { grid-template-columns: 1fr; }
+      .mini { grid-template-columns: 1fr; }
+      .tier.popular { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap hero">
+    <div class="nav">
+      <div class="brand">Gray Wolf <span>Lead Capture System</span></div>
+      <div class="btns">
+        <a class="btn btn-secondary" href="#pricing">See Pricing</a>
+        <a class="btn btn-primary" href="#cta">Book a Demo</a>
+      </div>
+    </div>
+
+    <span class="eyebrow">AI Voice Agents for Home Service Businesses</span>
+    <h1>Stop Losing Leads When You’re Busy, Closed, or Off the Clock</h1>
+    <p class="lead">The Lead Capture System helps home service businesses answer faster, engage more website visitors, book more appointments, qualify leads, and follow up automatically — without depending on you to catch every call yourself.</p>
+
+    <div class="hero-grid">
+      <div class="hero-card card">
+        <h3>What this system helps you do</h3>
+        <ul class="hero-list">
+          <li><span class="icon">✓</span><span>Respond to leads 24/7 instead of relying on voicemail and missed callbacks</span></li>
+          <li><span class="icon">✓</span><span>Use AI chat and AI voice to engage website visitors while they’re actually paying attention</span></li>
+          <li><span class="icon">✓</span><span>Book more appointments and keep the conversation moving with automated follow-up</span></li>
+          <li><span class="icon">✓</span><span>Qualify leads before they waste your time and send reminders so fewer opportunities fall through</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-primary" href="#cta">Book a Demo</a>
+          <a class="btn btn-secondary" href="#how">How It Works</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>The real problem</h3>
+        <p>Most home service businesses don’t have a lead problem. They have a lead handling problem.</p>
+        <ul class="checklist">
+          <li><span class="icon">!</span><span>Calls come in while you’re on a job</span></li>
+          <li><span class="icon">!</span><span>Website visitors leave before anyone responds</span></li>
+          <li><span class="icon">!</span><span>Follow-up gets delayed until the lead goes cold</span></li>
+          <li><span class="icon">!</span><span>After-hours opportunities get handed to the next company</span></li>
+        </ul>
+        <p><strong style="color:#fff;">Every missed call is a chance someone else gets the job.</strong></p>
+      </div>
+    </div>
+
+    <div class="mini">
+      <div class="stat"><strong>24/7</strong><span>Lead response coverage even after hours</span></div>
+      <div class="stat"><strong>3 Levels</strong><span>Start simple or go full AI voice receptionist</span></div>
+      <div class="stat"><strong>Built For</strong><span>HVAC, plumbers, roofers, electricians, and other home service companies</span></div>
+    </div>
+  </div>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <span class="eyebrow">How It Works</span>
+      <h2>This Isn’t Just a Chatbot</h2>
+      <p class="lead">This is a lead capture and response system built to help you stop letting money leak through the cracks. Depending on the level you choose, your business gets the tools to answer faster, engage better, and move more leads toward booked work.</p>
+      <div class="grid-2">
+        <div class="card solution">
+          <h3>What the system can do</h3>
+          <ul class="deliverables">
+            <li><span class="icon">1</span><span>Answer questions on your website instantly</span></li>
+            <li><span class="icon">2</span><span>Use AI voice chat to engage visitors in a more natural way</span></li>
+            <li><span class="icon">3</span><span>Help leads book appointments instead of waiting around</span></li>
+            <li><span class="icon">4</span><span>Follow up automatically so interested people don’t disappear</span></li>
+            <li><span class="icon">5</span><span>Act as an AI voice receptionist to handle front-end lead conversations</span></li>
+            <li><span class="icon">6</span><span>Qualify leads and send reminders to reduce wasted time and missed opportunities</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Why businesses buy this</h3>
+          <ul class="steps">
+            <li><span class="icon">A</span><span>Because being good at the work doesn’t matter if nobody answers fast enough</span></li>
+            <li><span class="icon">B</span><span>Because every delayed response gives the next company a shot at the same customer</span></li>
+            <li><span class="icon">C</span><span>Because homeowners don’t wait around when they need help now</span></li>
+            <li><span class="icon">D</span><span>Because a better response system makes your business feel bigger, faster, and more organized</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Pain vs Solution</span>
+      <h2>What Happens Without a System</h2>
+      <div class="pain-solution">
+        <div class="card pain">
+          <h3>Without it</h3>
+          <ul class="objections">
+            <li><span class="icon">×</span><span>Missed calls turn into missed revenue</span></li>
+            <li><span class="icon">×</span><span>Website visitors leave with unanswered questions</span></li>
+            <li><span class="icon">×</span><span>Leads go cold before anyone follows up</span></li>
+            <li><span class="icon">×</span><span>You stay stuck relying on voicemail and call-backs</span></li>
+          </ul>
+        </div>
+        <div class="card solution">
+          <h3>With it</h3>
+          <ul class="objections">
+            <li><span class="icon">✓</span><span>More leads get handled while they’re still hot</span></li>
+            <li><span class="icon">✓</span><span>Your business can respond even when you’re unavailable</span></li>
+            <li><span class="icon">✓</span><span>More conversations move toward booked appointments</span></li>
+            <li><span class="icon">✓</span><span>You look more responsive and more professional from the first contact</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <span class="eyebrow">Pricing</span>
+      <h2>Three Levels. Pick The One That Fits.</h2>
+      <p class="lead">You don’t need to overcomplicate this. Start where you are, then move up when your business is ready for more automation and more lead-handling power.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Starter</h3>
+          <div class="price">$197 <small>/ month</small></div>
+          <p>For businesses that need a simple first step to stop letting website visitors sit there with no response.</p>
+          <ul class="checklist">
+            <li><span class="icon">✓</span><span>Basic chatbot on website</span></li>
+            <li><span class="icon">✓</span><span>Instant website engagement</span></li>
+            <li><span class="icon">✓</span><span>Simple lead capture support</span></li>
+          </ul>
+          <div class="btns"><a class="btn btn-secondary" href="#cta">Book a Demo</a></div>
+        </div>
+        <div class="tier popular">
+          <div class="badge">Most Popular</div>
+          <h3>Growth</h3>
+          <div class="price">$397 <small>/ month</small></div>
+          <p>For businesses ready to engage leads faster and move more people toward booking with AI voice and follow-up.</p>
+          <ul class="checklist">
+            <li><span class="icon">✓</span><span>AI voice chat on website</span></li>
+            <li><span class="icon">✓</span><span>Booking support</span></li>
+            <li><span class="icon">✓</span><span>Automated follow-up</span></li>
+            <li><span class="icon">✓</span><span>Stronger lead engagement</span></li>
+          </ul>
+          <div class="btns"><a class="btn btn-primary" href="#cta">Book a Demo</a></div>
+        </div>
+        <div class="tier">
+          <h3>Dominator</h3>
+          <div class="price">$797 <small>/ month</small></div>
+          <p>For businesses that want the strongest setup: AI voice receptionist, qualifying, reminders, and a more complete front-end system.</p>
+          <ul class="checklist">
+            <li><span class="icon">✓</span><span>Everything in Growth</span></li>
+            <li><span class="icon">✓</span><span>AI voice receptionist</span></li>
+            <li><span class="icon">✓</span><span>Lead qualifying</span></li>
+            <li><span class="icon">✓</span><span>Reminders</span></li>
+          </ul>
+          <div class="btns"><a class="btn btn-secondary" href="#cta">Book a Demo</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="quote">
+        <span class="eyebrow">Why This Works</span>
+        <h2>You Don’t Need More Chaos. You Need A Better System.</h2>
+        <p>People search, click, and call when they need something now. If your business can’t respond fast enough, somebody else gets the shot. The Lead Capture System gives you a better way to handle those moments before they disappear.</p>
+        <p><strong style="color:#fff;">This is not AI for the sake of AI. It’s a practical response system built to help you capture more opportunities and waste fewer leads.</strong></p>
+      </div>
+      <div class="card">
+        <h3>Common objections</h3>
+        <ul class="objections">
+          <li><span class="icon">?</span><span><strong style="color:#fff;">“I’m not techy.”</strong> You don’t need to be. The point is to give your business a better response system, not turn you into a software guy.</span></li>
+          <li><span class="icon">?</span><span><strong style="color:#fff;">“I’m already busy.”</strong> That’s exactly why this matters. Busy businesses lose leads when nobody can respond fast enough.</span></li>
+          <li><span class="icon">?</span><span><strong style="color:#fff;">“I don’t want something complicated.”</strong> Good. This is designed to stay practical, useful, and focused on the front-end problems that cost you money.</span></li>
+          <li><span class="icon">?</span><span><strong style="color:#fff;">“Will this replace my whole team?”</strong> No fake magic claims here. It helps your business handle lead response better and faster.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cta">
+    <div class="wrap">
+      <div class="cta-panel card">
+        <span class="eyebrow">Next Step</span>
+        <h2>Book A Demo And See Which Level Fits Your Business</h2>
+        <p class="lead" style="margin-inline:auto; max-width:780px;">If you want a smarter way to capture and handle leads for your home service business, this is your next move. We’ll show you which setup makes the most sense based on how your business runs right now.</p>
+        <div class="btns" style="justify-content:center; margin-top:22px;">
+          <a class="btn btn-primary" href="mailto:hello@graywolfdigitalmarketing.com?subject=Lead%20Capture%20System%20Demo">Book a Demo</a>
+          <a class="btn btn-secondary" href="#pricing">Compare Plans</a>
+        </div>
+        <p style="margin-top:18px; font-size:15px;">Every missed call is a chance someone else gets the job. Fix the response gap.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Gray Wolf Digital Marketing • Lead Capture System • AI Voice Agents for Home Service Businesses
+    </div>
+  </footer>
+</body>
+</html>
