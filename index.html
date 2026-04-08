@@ -125,15 +125,17 @@
     .pain .icon { background: rgba(249,115,22,.12); color: #fdba74; border-color: rgba(249,115,22,.2); }
     .solution .icon { background: rgba(94,234,212,.12); }
     .tiers { display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
-    .tier { padding: 26px; position: relative; overflow: hidden; }
-    .tier.popular { border-color: rgba(94,234,212,.45); transform: translateY(-8px); }
+    .tier { padding: 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .tier.popular { border-color: rgba(94,234,212,.45); transform: translateY(-8px); background: linear-gradient(180deg, rgba(22,33,63,1), rgba(12,20,38,.98)); }
     .badge {
       position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 800;
       color: #07111f; background: var(--accent); border-radius: 999px; padding: 8px 12px;
     }
     .price { font-size: 52px; font-weight: 900; margin: 8px 0 6px; }
     .price small { font-size: 18px; color: var(--muted); font-weight: 600; }
-    .tier p { min-height: 74px; }
+    .tier p { min-height: 96px; }
+    .tier .checklist { min-height: 220px; }
+    .tier .btns { margin-top: auto; }
     .cta-panel {
       padding: 34px; text-align: center;
       background: linear-gradient(135deg, rgba(96,165,250,.16), rgba(94,234,212,.14));
@@ -249,12 +251,13 @@
     <div class="wrap">
       <span class="eyebrow">Pricing</span>
       <h2>Three Levels. Pick The One That Fits.</h2>
-      <p class="lead">You don’t need to overcomplicate this. Start where you are, then move up when your business is ready for more automation and more lead-handling power.</p>
+      <p class="lead">You don’t need to overcomplicate this. Pick the level that fits how your business handles leads today, then level up when you’re ready for more automation, stronger follow-up, and better front-end coverage.</p>
       <div class="tiers">
         <div class="tier">
           <h3>Starter</h3>
           <div class="price">$197 <small>/ month</small></div>
           <p>For businesses that need a simple first step to stop letting website visitors sit there with no response.</p>
+          <p style="font-size:15px; color:#d8e1ff; margin-top:-4px;">Best for businesses just getting started with lead automation.</p>
           <ul class="checklist">
             <li><span class="icon">✓</span><span>Basic chatbot on website</span></li>
             <li><span class="icon">✓</span><span>Instant website engagement</span></li>
@@ -267,6 +270,7 @@
           <h3>Growth</h3>
           <div class="price">$397 <small>/ month</small></div>
           <p>For businesses ready to engage leads faster and move more people toward booking with AI voice and follow-up.</p>
+          <p style="font-size:15px; color:#d8e1ff; margin-top:-4px;">Best for companies that want stronger lead handling without hiring more staff first.</p>
           <ul class="checklist">
             <li><span class="icon">✓</span><span>AI voice chat on website</span></li>
             <li><span class="icon">✓</span><span>Booking support</span></li>
@@ -279,6 +283,7 @@
           <h3>Dominator</h3>
           <div class="price">$797 <small>/ month</small></div>
           <p>For businesses that want the strongest setup: AI voice receptionist, qualifying, reminders, and a more complete front-end system.</p>
+          <p style="font-size:15px; color:#d8e1ff; margin-top:-4px;">Best for serious growth-focused businesses where missed calls cost real money.</p>
           <ul class="checklist">
             <li><span class="icon">✓</span><span>Everything in Growth</span></li>
             <li><span class="icon">✓</span><span>AI voice receptionist</span></li>
@@ -316,7 +321,7 @@
       <div class="cta-panel card">
         <span class="eyebrow">Next Step</span>
         <h2>Book A Demo And See Which Level Fits Your Business</h2>
-        <p class="lead" style="margin-inline:auto; max-width:780px;">If you want a smarter way to capture and handle leads for your home service business, this is your next move. We’ll show you which setup makes the most sense based on how your business runs right now.</p>
+        <p class="lead" style="margin-inline:auto; max-width:780px;">If you want a smarter way to capture and handle leads for your home service business, this is your next move. We’ll show you which setup makes the most sense based on how your business runs right now — without overcomplicating it.</p>
         <div class="btns" style="justify-content:center; margin-top:22px;">
           <a class="btn btn-primary" href="mailto:hello@graywolfdigitalmarketing.com?subject=Lead%20Capture%20System%20Demo">Book a Demo</a>
           <a class="btn btn-secondary" href="#pricing">Compare Plans</a>
