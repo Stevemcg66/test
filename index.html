@@ -80,6 +80,17 @@
       display: grid; grid-template-columns: 1.25fr .9fr; gap: 28px; align-items: stretch;
       margin-top: 24px;
     }
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: var(--radius);
+      display: block;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
     .card, .tier, .stat, .quote {
       background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
       border: 1px solid var(--line);
@@ -165,16 +176,8 @@
           <a class="btn btn-secondary" href="#how">How It Works</a>
         </div>
       </div>
-      <div class="card">
-        <h3>The real problem</h3>
-        <p>Most home service businesses don’t have a lead problem. They have a lead handling problem.</p>
-        <ul class="checklist">
-          <li><span class="icon">!</span><span>Calls come in while you’re on a job</span></li>
-          <li><span class="icon">!</span><span>Website visitors leave before anyone responds</span></li>
-          <li><span class="icon">!</span><span>Follow-up gets delayed until the lead goes cold</span></li>
-          <li><span class="icon">!</span><span>After-hours opportunities get handed to the next company</span></li>
-        </ul>
-        <p><strong style="color:#fff;">Every missed call is a chance someone else gets the job.</strong></p>
+      <div>
+        <img class="hero-image" src="./lead-capture-hero.jpg" alt="Before and after comparison showing a stressed business owner losing leads versus an AI voice agent capturing and booking leads 24/7" />
       </div>
     </div>
 
